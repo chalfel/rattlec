@@ -1,0 +1,4 @@
+# What the image's cache was filled with, so builds in it start warm.
+common --repository_cache=/opt/bazel/repository
+build --disk_cache=/opt/bazel/disk
+build --incompatible_strict_action_env

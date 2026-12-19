@@ -1,0 +1,9 @@
+"""A small module that the image builds once, to fill its caches."""
+
+module(name = "warm")
+
+bazel_dep(name = "rattle")
+local_path_override(
+    module_name = "rattle",
+    path = "/opt/rattle-src/rattle",
+)
