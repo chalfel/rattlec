@@ -23,9 +23,10 @@ COPY bazelrc /etc/bazel.bazelrc
 COPY warm /opt/warm
 
 # Builds a small library, a test and an O3 executable, which checks the
-# standard library's proofs and fills the caches that /etc/bazel.bazelrc names.
+# standard library's proofs. Their results stay in Bazel's output base, which
+# /etc/bazel.bazelrc has every later build use.
 RUN cd /opt/warm && bazel test //... && bazel run //hello && bazel shutdown \
-    && rm -rf /root/.cache/bazel && du -sh /opt/bazel/* /opt/bazelisk
+    && rm -rf /root/.cache && du -sh /opt/bazel/output /opt/bazelisk
 
 ARG RATTLE_COMMIT=unknown
 LABEL org.opencontainers.image.source="https://github.com/chalfel/rattlec" \

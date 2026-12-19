@@ -1,4 +1,4 @@
-# What the image's cache was filled with, so builds in it start warm.
-common --repository_cache=/opt/bazel/repository
-build --disk_cache=/opt/bazel/disk
+# Bazel keeps its work in the image, where the standard library's proofs are
+# already checked, and not under HOME, which a CI job replaces.
+startup --output_base=/opt/bazel/output
 build --incompatible_strict_action_env

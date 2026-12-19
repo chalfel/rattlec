@@ -17,7 +17,7 @@ them, packed by somebody else. See `/opt/rattle-src/LICENSE` and `NOTICE` in the
 | `/opt/rattle-src` | A checkout of Rattle, with its compiler at `rattle/build/rattle` |
 | `rattle` | The compiler, on the `PATH` |
 | `bazel` | Bazelisk |
-| `/etc/bazel.bazelrc` | Points Bazel at caches in the image that already hold the standard library's checked proofs |
+| `/etc/bazel.bazelrc` | Has Bazel work in `/opt/bazel/output`, where the standard library's proofs are already checked |
 | `python3`, `git`, `gcc` | For tests and for Bazel |
 
 The label `dev.rattle.commit` says which commit of Rattle it is. Each image is also tagged with the
